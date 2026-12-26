@@ -3,403 +3,748 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>生日快乐 </title>
+    <meta name="theme-color" content="#5b1425">
+    <meta name="description" content="一份装满专属语音、生日祝福与惊喜卡面的特别礼物。">
+    <title>生日快乐 · 一份特别的礼物</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        :root {
+            color-scheme: dark;
+            --page-bg: linear-gradient(145deg, #8b263d 0%, #5b1425 55%, #32101f 100%);
+            --accent: #f2c879;
+            --accent-soft: rgba(242, 200, 121, .18);
+            --panel: rgba(255, 246, 239, .09);
+            --panel-strong: rgba(255, 246, 239, .14);
+            --text: #fff8f2;
+            --muted: rgba(255, 248, 242, .72);
+            --border: rgba(255, 246, 239, .16);
+            --shadow: 0 24px 70px rgba(25, 5, 13, .28);
         }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
             min-height: 100vh;
-            transition: background 1s ease;
-            background: linear-gradient(160deg, #8b0000, #5a0000);
-            background-size: 200% 200%;
-            animation: bgMove 12s ease infinite;
-            color: #fff;
-            padding: 20px;
+            margin: 0;
+            padding: clamp(16px, 3vw, 34px);
+            overflow-x: hidden;
+            color: var(--text);
+            font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+            background: var(--page-bg);
+            background-size: 180% 180%;
+            animation: ambient 18s ease infinite;
+            transition: background 700ms ease;
         }
 
-        @keyframes bgMove {
-            0% { background-position: 0% 50%; }
+        body::before {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            content: "";
+            background:
+                radial-gradient(circle at 12% 12%, rgba(255, 218, 174, .16), transparent 27rem),
+                radial-gradient(circle at 88% 82%, rgba(255, 255, 255, .08), transparent 25rem);
+        }
+
+        body.modal-open { overflow: hidden; }
+
+        button { font: inherit; }
+
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        @keyframes ambient {
+            0%, 100% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
         }
 
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 40px 30px;
-            box-shadow: 0 8px 40px rgba(0,0,0,0.2);
-            border: 1px solid rgba(255,255,255,0.15);
-        }
-
-        .title {
-            text-align: center;
-            font-size: 32px;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            text-align: center;
-            opacity: 0.9;
-            margin-bottom: 40px;
-        }
-
-        .chars {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-            justify-content: center;
-            margin-bottom: 35px;
-        }
-
-        .char-card {
-            width: 140px;
-            text-align: center;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .char-card:hover {
-            transform: translateY(-6px) scale(1.05);
-        }
-
-        .char-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #fff;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            margin-bottom: 10px;
-        }
-
-        .char-name {
-            font-size: 18px;
-        }
-
-        .quote-box {
-            background: rgba(0,0,0,0.25);
-            border-radius: 18px;
-            padding: 28px;
-            text-align: center;
-            min-height: 110px;
-            margin-bottom: 30px;
-            font-size: 17px;
-            line-height: 1.7;
-            font-style: italic;
-        }
-
-        .photo-box {
-            width: 100%;
-            border-radius: 18px;
+        .effects-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
             overflow: hidden;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            pointer-events: none;
         }
-
-        .photo-box img {
-            width: 100%;
-            display: block;
-        }
-
-        .wish-box {
-            background: rgba(255,255,255,0.08);
-            border-radius: 18px;
-            padding: 28px;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .wish-title {
-            font-size: 20px;
-            margin-bottom: 15px;
-        }
-
-        .wish-content {
-            font-size: 16px;
-            line-height: 1.9;
-            opacity: 0.95;
-        }
-
-        .gacha-btn {
-            display: block;
-            margin: 0 auto 30px;
-            padding: 14px 40px;
-            border-radius: 50px;
-            border: none;
-            background: rgba(255,255,255,0.2);
-            color: #fff;
-            font-size: 18px;
-            cursor: pointer;
-            transition: 0.3s;
-            backdrop-filter: blur(10px);
-        }
-
-        .gacha-btn:hover {
-            background: rgba(255,255,255,0.3);
-            transform: scale(1.05);
-        }
-
-/* 遮罩层：全屏覆盖，默认隐藏，内部内容垂直+水平居中 */
-.modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.75);
-    display: none; /* 必须按按钮才显示 */
-    align-items: center;
-    justify-content: center;
-    z-index: 999;
-    backdrop-filter: blur(8px);
-    padding: 20px;
-}
-
-/* 弹窗卡片：在遮罩里居中，允许垂直滚动 */
-.modal-box {
-    background: #fff;
-    color: #222;
-    border-radius: 20px;
-    max-width: 420px;
-    width: 100%;
-    max-height: 90vh; /* 弹窗最大高度为屏幕90% */
-    padding: 0;
-    text-align: center;
-    animation: pop 0.4s ease;
-    overflow-y: auto; /* 关键：开启垂直滚动条 */
-    display: flex;
-    flex-direction: column;
-}
-
-@keyframes pop {
-    from { transform: scale(0.8); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-}
-
-/* 卡面图片：完整展示，不裁切 */
-.modal-card-img {
-    width: 100%;
-    height: auto;
-    object-fit: contain; /* 完整显示整张卡面，不裁切 */
-    border-radius: 12px 12px 0 0;
-    margin: 0;
-    padding: 0;
-}
-
-/* 祝福语区域：完整展示文字 */
-.modal-text-area {
-    padding: 25px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-}
-
-.modal-title {
-    font-size: 22px;
-    color: #d4af37;
-    font-weight: 600;
-}
-
-.modal-desc {
-    font-size: 16px;
-    line-height: 1.6;
-    color: #333;
-}
-
-.close {
-    padding: 10px 30px;
-    border-radius: 30px;
-    border: none;
-    background: #222;
-    color: #fff;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-
-       
 
         .particle {
             position: absolute;
-            pointer-events: none;
+            top: -36px;
+            line-height: 1;
             animation: fall linear forwards;
-            z-index: -1;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .2));
+            will-change: transform, opacity;
         }
 
         @keyframes fall {
-            0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+            0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+            12% { opacity: 1; }
+            88% { opacity: 1; }
+            100% { transform: translate3d(24px, 110vh, 0) rotate(360deg); opacity: 0; }
         }
 
         .music-btn {
             position: fixed;
-            top: 20px; right: 20px;
-            width: 46px; height: 46px;
+            top: max(16px, env(safe-area-inset-top));
+            right: max(16px, env(safe-area-inset-right));
+            z-index: 20;
+            display: grid;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            border: 1px solid var(--border);
             border-radius: 50%;
-            background: rgba(255,255,255,0.2);
-            border: none;
-            color: #fff;
-            font-size: 20px;
-            z-index: 99;
+            color: var(--text);
+            background: rgba(40, 12, 24, .45);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+            backdrop-filter: blur(14px);
             cursor: pointer;
-            backdrop-filter: blur(10px);
+            transition: transform 180ms ease, background 180ms ease;
+        }
+
+        .music-btn:hover { transform: translateY(-2px); background: rgba(40, 12, 24, .68); }
+        .music-btn[aria-pressed="true"] { color: var(--accent); }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: min(100%, 1000px);
+            margin: 24px auto;
+            padding: clamp(24px, 5vw, 52px);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .055));
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(22px);
+        }
+
+        .hero {
+            position: relative;
+            padding: 10px 48px 34px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            margin: 0 0 14px;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+        }
+
+        .title {
+            margin: 0;
+            font-family: "STSong", "Songti SC", "Noto Serif CJK SC", serif;
+            font-size: clamp(34px, 6vw, 58px);
+            font-weight: 600;
+            letter-spacing: .12em;
+            line-height: 1.25;
+            text-shadow: 0 5px 24px rgba(0, 0, 0, .18);
+        }
+
+        .title-sparkle { color: var(--accent); font-size: .62em; vertical-align: .2em; }
+
+        .subtitle {
+            margin: 16px 0 0;
+            color: var(--muted);
+            font-size: clamp(13px, 2vw, 15px);
+            letter-spacing: .08em;
+            line-height: 1.8;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 8px 0 18px;
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .16em;
+        }
+
+        .section-heading::after {
+            flex: 1;
+            height: 1px;
+            content: "";
+            background: linear-gradient(90deg, var(--border), transparent);
+        }
+
+        .chars {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .char-card {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 8px 14px;
+            border: 1px solid transparent;
+            border-radius: 20px;
+            color: var(--text);
+            background: rgba(255, 255, 255, .055);
+            cursor: pointer;
+            transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
+        }
+
+        .char-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(242, 200, 121, .45);
+            background: var(--panel-strong);
+        }
+
+        .char-card[aria-pressed="true"] {
+            border-color: rgba(242, 200, 121, .78);
+            background: var(--accent-soft);
+            box-shadow: 0 8px 26px rgba(0, 0, 0, .13), inset 0 0 0 1px rgba(242, 200, 121, .12);
+        }
+
+        .avatar-ring {
+            display: grid;
+            width: clamp(76px, 10vw, 112px);
+            aspect-ratio: 1;
+            place-items: center;
+            padding: 4px;
+            border: 1px solid rgba(255, 255, 255, .65);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .12);
+            box-shadow: 0 7px 18px rgba(0, 0, 0, .22);
+        }
+
+        .char-avatar {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .char-name { font-size: 15px; font-weight: 600; letter-spacing: .04em; }
+        .char-hint { color: var(--muted); font-size: 11px; }
+
+        .quote-box {
+            position: relative;
+            display: grid;
+            min-height: 116px;
+            place-items: center;
+            margin: 0 0 28px;
+            padding: 25px clamp(20px, 5vw, 42px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: #fff7ed;
+            background: rgba(27, 8, 16, .22);
+            text-align: center;
+            font-family: "STSong", "Songti SC", "Noto Serif CJK SC", serif;
+            font-size: clamp(16px, 2.2vw, 19px);
+            line-height: 1.9;
+            letter-spacing: .035em;
+        }
+
+        .quote-box::before {
+            position: absolute;
+            top: 9px;
+            left: 18px;
+            color: var(--accent);
+            content: "“";
+            font-family: Georgia, serif;
+            font-size: 42px;
+            opacity: .72;
+        }
+
+        .photo-box {
+            position: relative;
+            margin: 0 0 28px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            background: rgba(0, 0, 0, .15);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, .2);
+        }
+
+        .photo-box img {
+            display: block;
+            width: 100%;
+            max-height: 560px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .wish-box {
+            margin-bottom: 25px;
+            padding: clamp(22px, 4vw, 34px);
+            border: 1px solid rgba(242, 200, 121, .24);
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(242, 200, 121, .13), rgba(255, 255, 255, .055));
+            text-align: center;
+        }
+
+        .wish-title {
+            margin: 0 0 15px;
+            color: var(--accent);
+            font-family: "STSong", "Songti SC", "Noto Serif CJK SC", serif;
+            font-size: 21px;
+            font-weight: 600;
+            letter-spacing: .08em;
+        }
+
+        .wish-content {
+            color: rgba(255, 248, 242, .92);
+            font-size: 15px;
+            line-height: 2;
+            letter-spacing: .04em;
+        }
+
+        .gacha-btn {
+            display: flex;
+            min-height: 52px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto;
+            padding: 13px 32px;
+            border: 1px solid rgba(255, 226, 170, .75);
+            border-radius: 999px;
+            color: #4b1a29;
+            background: linear-gradient(135deg, #ffe5b0, #e9bd72);
+            box-shadow: 0 10px 28px rgba(20, 5, 10, .22);
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+        }
+
+        .gacha-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(20, 5, 10, .28);
+            filter: brightness(1.04);
+        }
+
+        .footer-note {
+            margin: 28px 0 0;
+            color: rgba(255, 248, 242, .48);
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: .16em;
+        }
+
+        .live-message {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .modal[hidden] { display: none; }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+            overflow-y: auto;
+            background: rgba(12, 5, 9, .78);
+            backdrop-filter: blur(12px);
+        }
+
+        .modal-box {
+            width: min(100%, 440px);
+            max-height: calc(100dvh - 32px);
+            overflow: auto;
+            border: 1px solid rgba(242, 200, 121, .3);
+            border-radius: 24px;
+            color: #34212a;
+            background: #fff9f2;
+            box-shadow: 0 26px 90px rgba(0, 0, 0, .42);
+            text-align: center;
+            animation: modal-in 260ms cubic-bezier(.2, .8, .2, 1) both;
+        }
+
+        @keyframes modal-in {
+            from { transform: translateY(12px) scale(.97); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .modal-card-img {
+            display: block;
+            width: 100%;
+            max-height: 54dvh;
+            object-fit: contain;
+            background: #21131a;
+        }
+
+        .modal-text-area { padding: 24px 24px 26px; }
+
+        .modal-title {
+            margin: 0 0 12px;
+            color: #a87527;
+            font-family: "STSong", "Songti SC", "Noto Serif CJK SC", serif;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .modal-desc {
+            margin: 0 0 22px;
+            color: #59454c;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .close {
+            min-height: 44px;
+            padding: 10px 30px;
+            border: 0;
+            border-radius: 999px;
+            color: #fff9f2;
+            background: #542236;
+            cursor: pointer;
+            font-size: 15px;
+            transition: transform 180ms ease, background 180ms ease;
+        }
+
+        .close:hover { transform: translateY(-2px); background: #713047; }
+
+        @media (max-width: 760px) {
+            .container { margin: 46px auto 16px; border-radius: 25px; }
+            .hero { padding-inline: 18px; }
+            .chars { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+            .char-card { padding: 14px 6px 12px; }
+        }
+
+        @media (max-width: 420px) {
+            body { padding: 12px; }
+            .container { padding: 25px 16px; border-radius: 22px; }
+            .hero { padding: 8px 12px 28px; }
+            .title { letter-spacing: .07em; }
+            .chars { gap: 8px; }
+            .char-card { border-radius: 16px; }
+            .char-name { font-size: 14px; }
+            .char-hint { font-size: 10px; }
+            .quote-box { min-height: 126px; }
+            .gacha-btn { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+            body { animation: none; }
         }
     </style>
 </head>
-
 <body>
+    <div class="effects-layer" id="effectsLayer" aria-hidden="true"></div>
 
-<button class="music-btn" onclick="toggleMusic()">🎵</button>
+    <button class="music-btn" id="musicBtn" type="button" aria-label="播放背景音乐" aria-pressed="false" title="播放背景音乐">♪</button>
 
-<div class="container">
-    <h1 class="title">✨ 生日快乐 ✨</h1>
-    <p class="subtitle">陆沉 · 祁煜 · 罗夏 · 左慈 · 陆景和 · 专属祝福</p>
+    <main class="container">
+        <header class="hero">
+            <p class="eyebrow">A little celebration, just for you</p>
+            <h1 class="title"><span class="title-sparkle" aria-hidden="true">✦</span> 生日快乐 <span class="title-sparkle" aria-hidden="true">✦</span></h1>
+            <p class="subtitle">陆沉 · 祁煜 · 罗夏 · 左慈 · 陆景和<br>五份心意，送给独一无二的你</p>
+        </header>
 
-    <div class="chars">
-        <div class="char-card" onclick="switchChar('luchen')">
-            <img class="char-avatar" src="./assets/images/luchentou.jpg">
-            <div class="char-name">陆沉</div>
-        </div>
-        <div class="char-card" onclick="switchChar('qiyu')">
-            <img class="char-avatar" src="./assets/images/qiyutou.jpg">
-            <div class="char-name">祁煜</div>
-        </div>
-        <div class="char-card" onclick="switchChar('luoxia')">
-            <img class="char-avatar" src="./assets/images/luoxiatou.jpg">
-            <div class="char-name">罗夏</div>
-        </div>
-        <div class="char-card" onclick="switchChar('zuoci')">
-            <img class="char-avatar" src="./assets/images/zuocitou.jpg">
-            <div class="char-name">左慈</div>
-        </div>
-        <div class="char-card" onclick="switchChar('lujinghe')">
-            <img class="char-avatar" src="./assets/images/lujinghetou.jpg">
-            <div class="char-name">陆景和</div>
+        <section aria-labelledby="charactersHeading">
+            <h2 class="section-heading" id="charactersHeading">选择一位，听听他的祝福</h2>
+            <div class="chars">
+                <button class="char-card" type="button" data-character="luchen" aria-pressed="false">
+                    <span class="avatar-ring"><img class="char-avatar" src="./assets/images/luchentou.jpg" alt="陆沉头像" width="112" height="112" decoding="async"></span>
+                    <span class="char-name">陆沉</span>
+                    <span class="char-hint">专属语音</span>
+                </button>
+                <button class="char-card" type="button" data-character="qiyu" aria-pressed="false">
+                    <span class="avatar-ring"><img class="char-avatar" src="./assets/images/qiyutou.jpg" alt="祁煜头像" width="112" height="112" decoding="async"></span>
+                    <span class="char-name">祁煜</span>
+                    <span class="char-hint">专属语音</span>
+                </button>
+                <button class="char-card" type="button" data-character="luoxia" aria-pressed="false">
+                    <span class="avatar-ring"><img class="char-avatar" src="./assets/images/luoxiatou.jpg" alt="罗夏头像" width="112" height="112" decoding="async"></span>
+                    <span class="char-name">罗夏</span>
+                    <span class="char-hint">专属语音</span>
+                </button>
+                <button class="char-card" type="button" data-character="zuoci" aria-pressed="false">
+                    <span class="avatar-ring"><img class="char-avatar" src="./assets/images/zuocitou.jpg" alt="左慈头像" width="112" height="112" decoding="async"></span>
+                    <span class="char-name">左慈</span>
+                    <span class="char-hint">专属语音</span>
+                </button>
+                <button class="char-card" type="button" data-character="lujinghe" aria-pressed="false">
+                    <span class="avatar-ring"><img class="char-avatar" src="./assets/images/lujinghetou.jpg" alt="陆景和头像" width="112" height="112" decoding="async"></span>
+                    <span class="char-name">陆景和</span>
+                    <span class="char-hint">专属语音</span>
+                </button>
+            </div>
+        </section>
+
+        <p class="quote-box" id="quote" aria-live="polite">点击上方任意一位角色，收听他的专属语音祝福 💌</p>
+
+        <figure class="photo-box">
+            <img src="./assets/images/photo.jpg" alt="生日纪念照片" width="960" decoding="async" fetchpriority="high">
+        </figure>
+
+        <section class="wish-box" aria-labelledby="wishHeading">
+            <h2 class="wish-title" id="wishHeading">💌 写给你的生日祝福</h2>
+            <div class="wish-content">
+                愿你新的一岁被温柔与偏爱包围。<br>
+                平安喜乐，万事胜意，我会一直陪着你 ✨
+            </div>
+        </section>
+
+        <button class="gacha-btn" id="gachaBtn" type="button"><span aria-hidden="true">🎁</span> 抽取生日 SSR 祝福</button>
+        <p class="footer-note">MADE WITH LOVE · FOR YOUR SPECIAL DAY</p>
+    </main>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" hidden>
+        <div class="modal-box">
+            <img id="gachaCard" class="modal-card-img" alt="" decoding="async">
+            <div class="modal-text-area">
+                <h2 class="modal-title" id="modalTitle">SSR · 生日祝福</h2>
+                <p class="modal-desc" id="modalDesc">愿所有美好如约而至。</p>
+                <button class="close" id="closeModalBtn" type="button">收下这份祝福</button>
+            </div>
         </div>
     </div>
 
-    <div class="quote-box" id="quote">点击角色，收听专属语音祝福 💌</div>
+    <p class="live-message" id="liveMessage" role="status" aria-live="polite"></p>
 
-    <div class="photo-box">
-        <img src="./assets/images/photo.jpg" alt="生日照片">
-    </div>
+    <noscript>这个小小的生日惊喜需要启用 JavaScript 才能播放语音和抽取祝福卡片。</noscript>
 
-    <div class="wish-box">
-        <h3 class="wish-title">💌 我的专属祝福</h3>
-        <div class="wish-content">
-            愿你新的一岁被温柔与偏爱包围。<br>
-            平安喜乐，万事胜意，我会一直陪着你 ✨
-        </div>
-    </div>
+    <script>
+        "use strict";
 
-    <button class="gacha-btn" onclick="openGacha()">🎁 抽取生日SSR祝福</button>
-</div>
+        const $ = (selector) => document.querySelector(selector);
+        const bgm = new Audio("./assets/audio/bgm.mp3");
+        const musicBtn = $("#musicBtn");
+        const liveMessage = $("#liveMessage");
+        const effectsLayer = $("#effectsLayer");
+        const modal = $("#modal");
+        const gachaBtn = $("#gachaBtn");
+        const closeModalBtn = $("#closeModalBtn");
+        const gachaCard = $("#gachaCard");
 
-<div class="modal" id="modal">
-    <div class="modal-box">
-        <img id="gachaCard" class="modal-card-img">
-        <div class="modal-text-area">
-            <h2 class="modal-title" id="modalTitle">SSR · 祝福</h2>
-            <p class="modal-desc" id="modalDesc">祝福内容</p>
-            <button class="close" onclick="closeModal()">收下祝福</button>
-        </div>
-    </div>
-</div>
+        bgm.loop = true;
+        bgm.volume = 0.3;
+        bgm.preload = "none";
 
-<script>
-    // 背景音乐
-    const bgm = new Audio('./assets/audio/bgm.mp3');
-    bgm.loop = true;
-    bgm.volume = 0.3;
-    let bgmPlay = false;
+        const voice = {
+            luchen: new Audio("./assets/audio/luchen.mp3"),
+            qiyu: new Audio("./assets/audio/qiyu.mp3"),
+            luoxia: new Audio("./assets/audio/luoxia.mp3"),
+            zuoci: new Audio("./assets/audio/zuoci.mp3"),
+            lujinghe: new Audio("./assets/audio/lujinghe.mp3")
+        };
 
-    function toggleMusic() {
-        bgmPlay = !bgmPlay;
-        bgmPlay ? bgm.play() : bgm.pause();
-    }
+        Object.values(voice).forEach((audio) => {
+            audio.volume = 0.8;
+            audio.preload = "none";
+        });
 
-    // 语音
-    const voice = {
-        luchen: new Audio('./assets/audio/luchen.mp3'),
-        qiyu: new Audio('./assets/audio/qiyu.mp3'),
-        luoxia: new Audio('./assets/audio/luoxia.mp3'),
-        zuoci: new Audio('./assets/audio/zuoci.mp3'),
-        lujinghe: new Audio('./assets/audio/lujinghe.mp3')
-    };
-    Object.values(voice).forEach(v => v.volume = 0.8);
-    let currentVoice = null;
+        let currentVoice = null;
+        let lastFocusedElement = null;
 
-    // 角色数据 + 主题色
-    const charData = {
-        luchen: { bg: "linear-gradient(160deg, #8b0000, #5a0000)", quote: "我总觉得，生日在庆祝你的出生之外，还有很重要的另一层作用—庆祝此时此刻，你的存在。", effect: "🌹" },
-        qiyu: { bg: "linear-gradient(160deg, #4a3b98, #2c2260)", quote: "我开始对你产生意义了。", effect: "🌊" },
-        luoxia: { bg: "linear-gradient(160deg, #f5b041, #e67e22)", quote: "能否将你比作夏日，你比夏日更可爱温柔。", effect: "🔥" },
-        zuoci: { bg: "linear-gradient(160deg, #2c5c54, #1a3d38)", quote: "惟愿一人，长生久视，如日之升，如月之恒", effect: "❀" },
-        lujinghe: { bg: "linear-gradient(160deg, #2980b9, #1f618d)", quote: "我想送给你的，永远都是我所能给出的最大的陪伴和快乐。", effect: "✨" }
-    };
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    function switchChar(key) {
-        if (currentVoice) { currentVoice.pause(); currentVoice.currentTime = 0; }
-        currentVoice = voice[key];
-        currentVoice.play().catch(e=>{});
-        const data = charData[key];
-        document.body.style.background = data.bg;
-        document.getElementById("quote").innerText = data.quote;
-        createEffect(30, data.effect);
-    }
+        const charData = {
+            luchen: {
+                bg: "linear-gradient(145deg, #8b263d 0%, #5b1425 55%, #32101f 100%)",
+                quote: "我总觉得，生日在庆祝你的出生之外，还有很重要的另一层作用——庆祝此时此刻，你的存在。",
+                effect: "🌹"
+            },
+            qiyu: {
+                bg: "linear-gradient(145deg, #6254b5 0%, #382b79 56%, #211b4c 100%)",
+                quote: "我开始对你产生意义了。",
+                effect: "🌊"
+            },
+            luoxia: {
+                bg: "linear-gradient(145deg, #f4bd62 0%, #d97935 58%, #8d3d2b 100%)",
+                quote: "能否将你比作夏日，你比夏日更可爱温柔。",
+                effect: "🔥"
+            },
+            zuoci: {
+                bg: "linear-gradient(145deg, #477d70 0%, #28574e 58%, #173b36 100%)",
+                quote: "惟愿一人，长生久视，如日之升，如月之恒。",
+                effect: "❀"
+            },
+            lujinghe: {
+                bg: "linear-gradient(145deg, #4d9fc8 0%, #286e9d 58%, #174467 100%)",
+                quote: "我想送给你的，永远都是我所能给出的最大的陪伴和快乐。",
+                effect: "✨"
+            }
+        };
 
-    // 特效
-    function createEffect(num, emoji) {
-        for(let i=0;i<num;i++){
-            const p=document.createElement("div");
-            p.className="particle";
-            p.innerText=emoji;
-            p.style.left=Math.random()*100+"vw";
-            p.style.fontSize=16+Math.random()*12+"px";
-            p.style.animationDuration=3+Math.random()*4+"s";
-            document.body.appendChild(p);
-            setTimeout(()=>p.remove(),6000);
+        const gachaList = [
+            { name: "陆沉 · 永恒偏爱", desc: "愿你被世界温柔以待，我永远是你最坚实的依靠。", img: "luchenka.jpg" },
+            { name: "祁煜 · 深海誓约", desc: "星辰大海为证，我会永远奔赴向你。", img: "qiyuka.jpg" },
+            { name: "罗夏 · 炽热真心", desc: "我的一切都属于你，生日快乐，我的唯一。", img: "luoxiaka.jpg" },
+            { name: "左慈 · 仙尊守护", desc: "岁岁平安，年年欢喜，我护你一世无忧。", img: "zuocika.jpg" },
+            { name: "陆景和 · 坚定选择", desc: "无论时空变换，我永远坚定走向你，姐姐。", img: "lujingheka.jpg" }
+        ];
+
+        function announce(message) {
+            liveMessage.textContent = message;
         }
-    }
 
-    // 抽卡
-    const gachaList = [
-        { name:"陆沉 · 永恒偏爱", desc:"愿你被世界温柔以待，我永远是你最坚实的依靠。", img:"luchenka.jpg", char:"luchen" },
-        { name:"祁煜 · 深海誓约", desc:"星辰大海为证，我会永远奔赴向你。", img:"qiyuka.jpg", char:"qiyu" },
-        { name:"罗夏 · 炽热真心", desc:"我的一切都属于你，生日快乐，我的唯一。", img:"luoxiaka.jpg", char:"luoxia" },
-        { name:"左慈 · 仙尊守护", desc:"岁岁平安，年年欢喜，我护你一世无忧。", img:"zuocika.jpg", char:"zuoci" },
-        { name:"陆景和 · 坚定选择", desc:"无论时空变换，我永远坚定走向你，姐姐。", img:"lujingheka.jpg", char:"lujinghe" }
-    ];
+        function updateMusicButton() {
+            const isPlaying = !bgm.paused;
+            musicBtn.textContent = isPlaying ? "♫" : "♪";
+            musicBtn.setAttribute("aria-pressed", String(isPlaying));
+            musicBtn.setAttribute("aria-label", isPlaying ? "暂停背景音乐" : "播放背景音乐");
+            musicBtn.title = isPlaying ? "暂停背景音乐" : "播放背景音乐";
+        }
 
-    function openGacha(){
-        const r = gachaList[Math.floor(Math.random()*gachaList.length)];
-        document.getElementById("modalTitle").innerText = "🎁 SSR · " + r.name;
-        document.getElementById("modalDesc").innerText = r.desc;
-        document.getElementById("gachaCard").src = "./assets/kamian/"+r.img;
-        document.getElementById("modal").style.display = "flex";
-        createEffect(50,"🎁");
-    }
+        bgm.addEventListener("play", updateMusicButton);
+        bgm.addEventListener("pause", updateMusicButton);
+        bgm.addEventListener("ended", updateMusicButton);
 
-    function closeModal(){
-        document.getElementById("modal").style.display = "none";
-    }
+        async function toggleMusic() {
+            if (!bgm.paused) {
+                bgm.pause();
+                announce("背景音乐已暂停。");
+                return;
+            }
 
-    window.onclick = function(e){
-        if(e.target === document.getElementById("modal")) closeModal();
-    }
-</script>
+            try {
+                await bgm.play();
+                announce("背景音乐已开始播放。");
+            } catch (error) {
+                announce("暂时无法播放背景音乐，请再点击一次试试。");
+            }
+        }
+
+        musicBtn.addEventListener("click", toggleMusic);
+
+        function createEffect(count, emoji) {
+            if (prefersReducedMotion.matches) return;
+
+            const fragment = document.createDocumentFragment();
+            const particles = [];
+
+            for (let i = 0; i < count; i += 1) {
+                const particle = document.createElement("span");
+                particle.className = "particle";
+                particle.textContent = emoji;
+                particle.style.left = Math.random() * 100 + "vw";
+                particle.style.fontSize = 15 + Math.random() * 14 + "px";
+                particle.style.animationDuration = 3.5 + Math.random() * 3 + "s";
+                particle.addEventListener("animationend", () => particle.remove(), { once: true });
+                particles.push(particle);
+                fragment.appendChild(particle);
+            }
+
+            effectsLayer.appendChild(fragment);
+
+            // 为异常中断的动画提供兜底清理，避免装饰节点长期留在页面中。
+            window.setTimeout(() => {
+                particles.forEach((particle) => particle.remove());
+            }, 7500);
+        }
+
+        async function switchChar(key, selectedButton) {
+            const data = charData[key];
+            const nextVoice = voice[key];
+            if (!data || !nextVoice) return;
+
+            if (currentVoice && currentVoice !== nextVoice) {
+                currentVoice.pause();
+                currentVoice.currentTime = 0;
+            }
+
+            currentVoice = nextVoice;
+
+            document.body.style.setProperty("--page-bg", data.bg);
+            $("#quote").textContent = data.quote;
+
+            document.querySelectorAll(".char-card").forEach((button) => {
+                button.setAttribute("aria-pressed", String(button === selectedButton));
+            });
+
+            try {
+                currentVoice.currentTime = 0;
+                await currentVoice.play();
+                announce(key + "的语音祝福正在播放。");
+            } catch (error) {
+                announce("已切换到" + key + "的祝福文字，但浏览器暂时无法播放语音。");
+            }
+
+            createEffect(22, data.effect);
+        }
+
+        document.querySelectorAll(".char-card").forEach((button) => {
+            button.addEventListener("click", () => {
+                switchChar(button.dataset.character, button);
+            });
+        });
+
+        function openGacha() {
+            const result = gachaList[Math.floor(Math.random() * gachaList.length)];
+            lastFocusedElement = document.activeElement;
+
+            $("#modalTitle").textContent = "🎁 SSR · " + result.name;
+            $("#modalDesc").textContent = result.desc;
+            gachaCard.src = "./assets/kamian/" + result.img;
+            gachaCard.alt = result.name + "生日祝福卡面";
+
+            modal.hidden = false;
+            document.body.classList.add("modal-open");
+            closeModalBtn.focus();
+            createEffect(34, "🎁");
+            announce("抽到了" + result.name + "。");
+        }
+
+        function closeModal() {
+            if (modal.hidden) return;
+
+            modal.hidden = true;
+            document.body.classList.remove("modal-open");
+
+            if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+                lastFocusedElement.focus();
+            }
+        }
+
+        gachaBtn.addEventListener("click", openGacha);
+        closeModalBtn.addEventListener("click", closeModal);
+
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) closeModal();
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (modal.hidden) return;
+
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeModal();
+                return;
+            }
+
+            if (event.key === "Tab") {
+                // 弹窗目前只有一个可操作控件，保持焦点留在弹窗内。
+                event.preventDefault();
+                closeModalBtn.focus();
+            }
+        });
+
+        updateMusicButton();
+    </script>
 </body>
 </html>
